@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/ConcurrentTransaction.iml" filepath="$PROJECT_DIR$/.idea/ConcurrentTransaction.iml" />
+      <module fileurl="file://$PROJECT_DIR$/src/main.iml" filepath="$PROJECT_DIR$/src/main.iml" />
     </modules>
   </component>
 </project>
