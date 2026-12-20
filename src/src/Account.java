@@ -28,7 +28,7 @@ public final class Account {
         if (amount <= 0) {
             throw new IllegalArgumentException("Deposit amount for account %d must be positive: %d".formatted(this.id, amount));
         }
-        this.balance += amount;
+        this.balance = Math.addExact(this.balance, amount);
     }
 
     public int getId() {

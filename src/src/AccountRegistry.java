@@ -30,7 +30,24 @@ public class AccountRegistry {
             account.getLock().unlock();
         }
     }
-
+    /**
+     * Выполняет потокобезопасный перевод средств между двумя счетами.
+     * <p>
+     * Для предотвращения взаимных блокировок (Deadlock) при встречных переводах
+     * блокировки {@link java.util.concurrent.locks.ReentrantLock} обоих счетов
+     * захватываются в строгом порядке возрастания их идентификаторов.
+     * <p>
+     * Операция атомарна: при возникновении сбоя после списания средств со счета
+     * отправителя выполняется автоматический откат (rollback) баланса.
+     * Результат каждой попытки фиксируется в потокобезопасном журнале транзакций.
+     *
+     * @param fromId идентификатор счета отправителя
+     * @param toId   идентификатор счета получателя
+     * @param amount сумма перевода (должна быть строго положительной)
+     * @return {@code true}, если перевод выполнен успешно ({@link Status#SUCCESS});
+     *         {@code false}, если операция отклонена из-за некорректных параметров,
+     *         отсутствия счета или нехватки средств ({@link Status#REJECTED})
+     */
     public boolean transfer(int fromId, int toId, long amount) {
         if (amount <= 0 || fromId == toId) {
             transactionLog.add(Transaction.of(fromId, toId, amount, Status.REJECTED));
